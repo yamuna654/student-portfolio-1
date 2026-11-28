@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShopNest</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f6f8;
+      color: #222;
+      margin: 0;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* Navigation bar */
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 24px;
+      background:#F8D7E3 ;
+      border-bottom: 1px solid #ddd;
+      position: sticky;
+      top: 0;
+      width:100%;
+      box-sizing: border-box;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: bold;
+      color:blue;
+    }
+
+    .search {
+      flex: 1;
+      max-width: 400px;
+      padding: 10px 14px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    .links a {
+      margin-left: 16px;
+    }
+
+    /* Categories */
+    .categories {
+      display: flex;
+      gap: 10px;
+      padding: 14px 24px;
+      background: #ffffff;
+      overflow-x: auto;
+    }
+
+    .categories a {
+      padding: 6px 16px;
+      border: 1px solid #ccc;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+
+    .categories a:hover {
+      background: #2f5bea;
+      color: #ffffff;
+    }
+
+    /* Promotional banner */
+    .banner {
+      margin: 20px 24px;
+      padding: 40px 24px;
+      background: #E9A6B2;
+      color: #ffffff;
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    .banner h1 {
+      font-size: 32px;
+      margin-bottom: 8px;
+    }
+
+    .banner p {
+      margin-bottom: 16px;
+    }
+
+    .banner-btn {
+      display: inline-block;
+      padding: 10px 24px;
+      background: #ffffff;
+      color: #2f5bea;
+      border-radius: 8px;
+      font-weight: bold;
+    }
+
+    /* Product section */
+    main {
+      padding: 0 24px 40px;
+    }
+
+    main h2 {
+      margin-bottom: 16px;
+    }
+
+    /* Product grid: 4 columns on desktop */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .image {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 56px;
+      border-radius: 8px;
+    }
+
+    .discount {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      padding: 2px 8px;
+      font-size: 12px;
+      font-weight: bold;
+      color: #d6303a;
+      background: #fde8ea;
+      border-radius: 6px;
+    }
+
+    .category {
+      margin-top: 10px;
+      font-size: 12px;
+      color: #777;
+      text-transform: uppercase;
+    }
+
+    .card h3 {
+      margin: 4px 0;
+      font-size: 16px;
+    }
+
+    .description {
+      font-size: 13px;
+      color: #666;
+      margin-bottom: 6px;
+    }
+
+    .rating {
+      font-size: 13px;
+      color: #e09b00;
+    }
+
+    .price {
+      margin: 8px 0 10px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .price del {
+      font-size: 13px;
+      font-weight: normal;
+      color: #888;
+    }
+
+    .card button {
+      width: 100%;
+      padding: 10px;
+      background: #222;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .card button:hover {
+      background: #2f5bea;
+    }
+
+    /* Footer */
+    footer {
+      padding: 20px;
+      text-align: center;
+      font-size: 13px;
+      color: #666;
+      background: #ffffff;
+      border-top: 1px solid #ddd;
+    }
+
+    /* Responsive: tablet */
+    @media (max-width: 900px) {
+      .grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    /* Responsive: phone */
+    @media (max-width: 650px) {
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+
+      .navbar {
+        flex-wrap: wrap;
+      }
+
+      .search {
+        order: 3;
+        max-width: 100%;
+        width: 100%;
+        flex-basis: 100%;
+      }
+
+      .banner h1 {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation bar -->
+  <header class="navbar">
+    <div class="logo">ShopNest</div>
+    <input class="search" type="text" placeholder="Search products">
+    <nav class="links">
+      <a href="#">Home</a>
+      <a href="#products">Products</a>
+      <a href="#">Cart (0)</a>
+    </nav>
+  </header>
+
+  <!-- Categories -->
+  <div class="categories">
+    <a href="#">All</a>
+    <a href="#">Electronics</a>
+    <a href="#">Fashion</a>
+    <a href="#">Home</a>
+    <a href="#">Beauty</a>
+  </div>
+
+  <!-- Promotional banner -->
+  <section class="banner">
+    <h1>Festive sale, up to 50% off</h1>
+    <p>Free delivery on orders above ₹999</p>
+    <a class="banner-btn" href="#products">Shop now</a>
+  </section>
+
+  <!-- Product grid -->
+  <main id="products">
+    <h2>Featured products</h2>
+
+    <div class="grid">
+
+      <div class="card">
+        <div class="image">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQSZ5XVrPWe2u4BypPSRMzfHfOP4_QqE805Zdff6bcbI4bps0OucaWuNt4&s=10.jpg"  width="150" height="150" >
+<span class="discount">-30%</span></div>
+        <p class="category">Electronics</p>
+        <h3>Wireless headphones</h3>
+        <p class="description">Over-ear, 30-hour battery, deep bass.</p>
+        <p class="rating">⭐⭐⭐⭐ 4.5</p>
+        <p class="price">₹2,099 <del>₹2,999</del></p>
+        <button>Add to cart</button>
+      </div>
+
+      <div class="card">
+        <div class="image">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTHOubtwxUM3sEMqvPXvZsLVmwL37auK0XJOkUa2fXzgw&s=10.jpg"  width="150" height="150"  >
+<span class="discount">-20%</span></div>
+        <p class="category">Electronics</p>
+        <h3>Smart watch</h3>
+        <p class="description">Heart-rate and sleep tracking.</p>
+        <p class="rating">⭐⭐⭐⭐ 4.3</p>
+        <p class="price">₹3,999 <del>₹4,999</del></p>
+        <button>Add to cart</button>
+      </div>
+
+      <div class="card">
+        <div class="image">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR6ZGIumLg2YaKSq1DV2nlVcFKZ0ZNxbtyvgxg-uaUhZg&s=10.jpg"   width="150" height="150" >
+<span class="discount">-50%</span></div>
+        <p class="category">Fashion</p>
+        <h3>Cotton shirt</h3>
+        <p class="description">Breathable regular-fit cotton.</p>
+        <p class="rating">⭐⭐⭐⭐ 4.6</p>
+        <p class="price">₹899</p>
+        <button>Add to cart</button>
+      </div>
+
+      <div class="card">
+        <div class="image">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQUVZBT1RPapIpH9ar3DLitXEylWFpyCNFgKpO9Q4qhkw&s=10.jpg" width="150" height="150" >
+
+<span class="discount">-40%</span></div>
+        <p class="category">Fashion</p>
+        <h3>Travel backpack</h3>
+        <p class="description">25L, water-resistant, laptop sleeve.</p>
+        <p class="rating">⭐⭐⭐⭐ 4.4</p>
+        <p class="price">₹1,199 <del>₹1,999</del></p>
+        <button>Add to cart</button>
+      </div>
+
+      <div class="card">
+        <div class="image">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQqLzlP4BojHhwbvg9qSLCMpSp0ToQu2G4Nv4DpAma-3w&s.jpg"  width="150" height="150" >
+<span class="discount">-25%</span></div>
+        <p class="category">Home</p>
+        <h3>Table lamp</h3>
+        <p class="description">Warm LED with touch dimmer.</p>
+        <p class="rating">⭐⭐⭐⭐4.2</p>
+        <p class="price">₹749 <del>₹999</del></p>
+        <button>Add to cart</button>
+      </div>
+
+      <div class="card">
+        <div class="image">
+<img src ="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTuUKCBxO93li_fKeBCYnoBG2rRw5ySaGV7WyeDZ8QiMQ&s=10.jpg"  width="150" height="150" >
+<span class="discount">-25%</span></div>
+        <p class="category">Home</p>
+        <h3>Ceramic mug set</h3>
+        <p class="description">Set of 6, dishwasher safe.</p>
+        <p class="rating">⭐⭐⭐⭐⭐ 4.7</p>
+        <p class="price">₹599 <del>₹799</del></p>
+        <button>Add to cart</button>
+      </div>
+
+      <div class="card">
+        <div class="image">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRAUPiqracfNoHwlnfVsHymAsZMCevaveV2In2jfadb3A&s=10.jpg" width="150" height="150">
+<span class="discount">-21%</span></div>
+        <p class="category">Beauty</p>
+        <h3>Face serum</h3>
+        <p class="description">Vitamin C brightening serum.</p>
+        <p class="rating">⭐⭐⭐⭐ 4.5</p>
+        <p class="price">₹549 <del>₹699</del></p>
+        <button>Add to cart</button>
+      </div>
+
+      <div class="card">
+        <div class="image">
+<img src ="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ30EFV7HULPJ4NVTf5gyY9uiu1KpQZRuIVpHngDDMMXg&s=10.jpg" width="150" height="150">
+<span class="discount">-29%</span></div>
+        <p class="category">Fashion</p>
+        <h3>Running shoes</h3>
+        <p class="description">Lightweight mesh, cushioned sole.</p>
+        <p class="rating">⭐⭐⭐⭐⭐ 4.6</p>
+        <p class="price">₹2,499 <del>₹3,499</del></p>
+        <button>Add to cart</button>
+      </div>
+<div class="card">
+        <div class="image">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRCTaeTlIQqVC2FON_SUXxxwW3PVRqvb7DittRZlRi-sA&s=10.jpg"  width="150" height="150">
+<span class="discount">-59%</span></div>
+        <p class="category">Fashion</p>
+        <h3> Note books</h3>
+        <p class="description">good paper quality.</p>
+        <p class="rating">⭐⭐⭐⭐4.5</p>
+        <p class="price">₹500<del>₹1000</del></p>
+        <button>Add to cart</button>
+      </div>
+<div class="card">
+        <div class="image">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTvme5UvPesMRvcaGZeG74lW07josYdNlYIAV1gOE3UUA&s=10.jpg"  width="150" height="150">
+<span class="discount">-69%</span></div>
+        <p class="category">Fashion</p>
+        <h3> Jewellery set</h3>
+        <p class="description">good look.</p>
+        <p class="rating">⭐⭐⭐⭐⭐4.5</p>
+        <p class="price">₹11500<del>₹22500S</del></p>
+        <button>Add to cart</button>
+      </div>
+<div class="card">
+        <div class="image">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQXN00Qd-4mo44H0fIY__DGG8CeXJC1gGSJGOFQ7DJRbQ&s=10.jpg" width="150" height="150">
+<span class="discount">-49%</span></div>
+        <p class="category">Home</p>
+        <h3> Grocerys</h3>
+        <p class="description">Good HouseKeeping.</p>
+        <p class="rating">⭐⭐⭐⭐⭐4.5</p>
+        <p class="price">₹1000<del>₹1500</del></p>
+        <button>Add to cart</button>
+      </div>
+<div class="card">
+        <div class="image">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTfIyq1t12KenjDhnjmn1ZLSJaqyUIeTiPbhuOZZW8Rlg&s=10.jpg" width="150" height="150">
+<span class="discount">-89%</span></div>
+        <p class="category">food</p>
+        <h3> Grocerys</h3>
+        <p class="description">fast food.</p>
+        <p class="rating">⭐⭐⭐⭐⭐4.5</p>
+        <p class="price">₹400<del>₹500</del></p>
+        <button>Add to cart</button>
+      </div>
+
+
+
+
+
+
+
+    </div>
+  </main>
+
+  <footer>© 2026 ShopNest. Demo storefront.</footer>
+
+</body>
+</html>
